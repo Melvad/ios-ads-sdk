@@ -470,6 +470,8 @@ SWIFT_CLASS("_TtC16MelvadAdsRuntime30MelvadFullscreenViewController")
 - (void)viewDidLayoutSubviews;
 - (void)viewWillDisappear:(BOOL)animated;
 - (void)viewDidDisappear:(BOOL)animated;
+/// A viewer close, the end of the ad or a publisher hide: the player stops first, then its last trackers
+/// get time to leave.
 - (void)close;
 - (nonnull instancetype)initWithNibName:(NSString * _Nullable)nibNameOrNil bundle:(NSBundle * _Nullable)nibBundleOrNil SWIFT_UNAVAILABLE;
 @end
@@ -969,6 +971,8 @@ SWIFT_CLASS("_TtC16MelvadAdsRuntime30MelvadFullscreenViewController")
 - (void)viewDidLayoutSubviews;
 - (void)viewWillDisappear:(BOOL)animated;
 - (void)viewDidDisappear:(BOOL)animated;
+/// A viewer close, the end of the ad or a publisher hide: the player stops first, then its last trackers
+/// get time to leave.
 - (void)close;
 - (nonnull instancetype)initWithNibName:(NSString * _Nullable)nibNameOrNil bundle:(NSBundle * _Nullable)nibBundleOrNil SWIFT_UNAVAILABLE;
 @end

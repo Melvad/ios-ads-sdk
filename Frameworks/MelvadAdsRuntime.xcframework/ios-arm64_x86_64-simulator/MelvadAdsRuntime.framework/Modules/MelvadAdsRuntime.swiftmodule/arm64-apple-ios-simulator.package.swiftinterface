@@ -91,7 +91,7 @@ public enum JSRendererError : Swift::Error {
   @_Concurrency::MainActor final public func setActive(_ active: Swift::Bool) async throws
   @_Concurrency::MainActor final public func resize(to size: CoreFoundation::CGSize) async throws
   @_Concurrency::MainActor final public func closeByUser() async
-  @_Concurrency::MainActor final public func destroy() async
+  @_Concurrency::MainActor final public func destroy(drainTrackers: Swift::Bool = false) async
   @_Concurrency::MainActor final public func updatePrivacy(_ value: MelvadAdsCore::PrivacyContext) async
   @_Concurrency::MainActor final public func refreshVisibility() async throws
   @objc deinit
