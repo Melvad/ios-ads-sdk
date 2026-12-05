@@ -425,6 +425,10 @@ SWIFT_CLASS("_TtC16MelvadAdsRuntime15MelvadAdSession")
 @interface MelvadAdSession : NSObject
 @property (nonatomic, weak) id <MelvadAdSessionDelegate> _Nullable delegate;
 @property (nonatomic, readonly) enum MelvadAdSessionState state;
+/// The display template the app placed this session for: 22 for an inline banner, 21 for adhesion, or 0 for any.
+/// It is read when the supplier answers. A response for another template, or a video response, fails with
+/// unsupportedCreative instead of rendering in the wrong presentation.
+@property (nonatomic) NSInteger expectedTemplate;
 - (nullable instancetype)initWithSupplierURL:(NSURL * _Nonnull)supplierURL clientID:(int64_t)clientID bundleIdentifier:(NSString * _Nonnull)bundleIdentifier storeURL:(NSURL * _Nullable)storeURL userAgent:(NSString * _Nonnull)userAgent video:(BOOL)video error:(NSError * _Nullable * _Nullable)error;
 - (void)loadIn:(UIView * _Nonnull)container inventoryID:(NSString * _Nonnull)inventoryID placementID:(NSString * _Nonnull)placementID mode:(NSString * _Nullable)mode width:(NSInteger)width height:(NSInteger)height;
 /// Opt in to configured supplier SSV using an opaque publisher user reference.

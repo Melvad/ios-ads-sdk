@@ -1,7 +1,7 @@
 # Swift integration example
 
 Add [AdSlotController.swift](AdSlotController.swift) to an iOS 16+ app that links
-`MelvadAdsCore` and `MelvadAdsRuntime` 1.0.4. This is the app-level session owner
+`MelvadAdsCore` and `MelvadAdsRuntime` 1.0.5. This is the app-level session owner
 from the [integration guide](https://melvad.com/developers?lang=en#ios-sdk).
 
 Retain one controller per placement as a property of your view controller; the

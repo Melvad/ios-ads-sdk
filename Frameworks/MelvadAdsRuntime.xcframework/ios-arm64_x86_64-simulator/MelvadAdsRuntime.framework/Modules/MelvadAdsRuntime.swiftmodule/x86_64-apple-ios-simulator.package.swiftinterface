@@ -136,6 +136,7 @@ extension MelvadAdsRuntime::JSRendererError : Foundation::LocalizedError, Founda
   @objc @_Concurrency::MainActor final public var state: MelvadAdsRuntime::MelvadAdSessionState {
     get
   }
+  @objc @_Concurrency::MainActor final public var expectedTemplate: Swift::Int
   @_Concurrency::MainActor final public var videoMode: MelvadAdsRuntime::MelvadVideoMode? {
     get
   }
