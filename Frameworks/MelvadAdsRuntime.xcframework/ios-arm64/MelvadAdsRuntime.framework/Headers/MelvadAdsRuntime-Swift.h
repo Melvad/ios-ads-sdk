@@ -416,6 +416,7 @@ SWIFT_CLASS("_TtC16MelvadAdsRuntime23MelvadAdBreakController")
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
 
+SWIFT_ENUM_FWD_DECL(NSInteger, MelvadExpansion)
 @class UIView;
 @class UIViewController;
 @class NSNumber;
@@ -429,6 +430,11 @@ SWIFT_CLASS("_TtC16MelvadAdsRuntime15MelvadAdSession")
 /// It is read when the supplier answers. A response for another template, or a video response, fails with
 /// unsupportedCreative instead of rendering in the wrong presentation.
 @property (nonatomic) NSInteger expectedTemplate;
+/// Whether the app placed this session for a banner that may expand to the full window. A response whose
+/// expansion right (intsl) differs, or a video response, fails with unsupportedCreative: a fixed banner must not
+/// open a full-window creative, and an expandable slot must not get one that cannot expand. Read when the
+/// supplier answers, like expectedTemplate.
+@property (nonatomic) enum MelvadExpansion expectedExpansion;
 - (nullable instancetype)initWithSupplierURL:(NSURL * _Nonnull)supplierURL clientID:(int64_t)clientID bundleIdentifier:(NSString * _Nonnull)bundleIdentifier storeURL:(NSURL * _Nullable)storeURL userAgent:(NSString * _Nonnull)userAgent video:(BOOL)video error:(NSError * _Nullable * _Nullable)error;
 - (void)loadIn:(UIView * _Nonnull)container inventoryID:(NSString * _Nonnull)inventoryID placementID:(NSString * _Nonnull)placementID mode:(NSString * _Nullable)mode width:(NSInteger)width height:(NSInteger)height;
 /// Opt in to configured supplier SSV using an opaque publisher user reference.
@@ -460,6 +466,14 @@ SWIFT_CLASS("_TtC16MelvadAdsRuntime17MelvadDiagnostics")
 + (void)configureWithMinimumLevel:(enum MelvadSDKLogLevel)minimumLevel handler:(void (^ _Nullable)(NSDictionary * _Nonnull))handler;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
+
+/// What the app expects of a banner response’s right to expand (intsl): anything, a banner that stays in its slot,
+/// or one that may expand on a viewer’s tap.
+typedef SWIFT_ENUM(NSInteger, MelvadExpansion, open) {
+  MelvadExpansionAny = 0,
+  MelvadExpansionFixed = 1,
+  MelvadExpansionExpandable = 2,
+};
 
 @class NSCoder;
 @class NSBundle;

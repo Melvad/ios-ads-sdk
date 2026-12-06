@@ -23,6 +23,7 @@ public enum JSRendererEvent : Swift::String {
   case midpoint, thirdQuartile, complete
   case paused, playing, stopped, skipped
   case failed, click, destroyed
+  case expanded, collapsed
   public init?(rawValue: Swift::String)
   public typealias RawValue = Swift::String
   public var rawValue: Swift::String {
@@ -137,6 +138,7 @@ extension MelvadAdsRuntime::JSRendererError : Foundation::LocalizedError, Founda
     get
   }
   @objc @_Concurrency::MainActor final public var expectedTemplate: Swift::Int
+  @objc @_Concurrency::MainActor final public var expectedExpansion: MelvadAdsRuntime::MelvadExpansion
   @_Concurrency::MainActor final public var videoMode: MelvadAdsRuntime::MelvadVideoMode? {
     get
   }
@@ -151,6 +153,14 @@ extension MelvadAdsRuntime::JSRendererError : Foundation::LocalizedError, Founda
   @_Concurrency::MainActor final public func updatePrivacy(_ value: MelvadAdsCore::PrivacyContext)
   @objc @_Concurrency::MainActor final public func destroy()
   @objc deinit
+}
+@objc public enum MelvadExpansion : Swift::Int {
+  case any, fixed, expandable
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
 }
 @objc public enum MelvadVideoMode : Swift::Int, Swift::CaseIterable {
   case inslide, inread, infeed, fullscreen
@@ -264,6 +274,9 @@ extension MelvadAdsRuntime::MelvadAdSessionState : Swift::Equatable {}
 extension MelvadAdsRuntime::MelvadAdSessionState : Swift::Hashable {}
 extension MelvadAdsRuntime::MelvadAdSessionState : Swift::RawRepresentable {}
 extension MelvadAdsRuntime::MelvadAdSession : Swift::Sendable {}
+extension MelvadAdsRuntime::MelvadExpansion : Swift::Equatable {}
+extension MelvadAdsRuntime::MelvadExpansion : Swift::Hashable {}
+extension MelvadAdsRuntime::MelvadExpansion : Swift::RawRepresentable {}
 extension MelvadAdsRuntime::MelvadVideoMode : Swift::Equatable {}
 extension MelvadAdsRuntime::MelvadVideoMode : Swift::Hashable {}
 extension MelvadAdsRuntime::MelvadVideoMode : Swift::RawRepresentable {}
