@@ -90,6 +90,10 @@ public enum JSRendererError : Swift::Error {
   @_Concurrency::MainActor public static func bannerPayload(for ad: MelvadAdsCore::LoadedAd) throws -> Foundation::Data
   @_Concurrency::MainActor final public func prepare(response data: Foundation::Data, timeout: Swift::Duration = .seconds(20)) async throws
   @_Concurrency::MainActor final public func setActive(_ active: Swift::Bool) async throws
+  @_Concurrency::MainActor final public var isExpanded: Swift::Bool {
+    get
+  }
+  @_Concurrency::MainActor final public func collapse() async
   @_Concurrency::MainActor final public func resize(to size: CoreFoundation::CGSize) async throws
   @_Concurrency::MainActor final public func closeByUser() async
   @_Concurrency::MainActor final public func destroy(drainTrackers: Swift::Bool = false) async
@@ -148,6 +152,10 @@ extension MelvadAdsRuntime::JSRendererError : Foundation::LocalizedError, Founda
   @objc @_Concurrency::MainActor final public func load(in container: UIKit::UIView, inventoryID: Swift::String, placementID: Swift::String, mode: Swift::String?, width: Swift::Int, height: Swift::Int, rewardUserID: Swift::String)
   @objc @_Concurrency::MainActor final public func show()
   @objc @_Concurrency::MainActor final public func hide()
+  @objc @_Concurrency::MainActor final public var isExpanded: Swift::Bool {
+    @objc get
+  }
+  @objc @_Concurrency::MainActor final public func collapse()
   @objc @_Concurrency::MainActor final public func present(from controller: UIKit::UIViewController) throws
   @objc @_Concurrency::MainActor final public func updatePrivacy(personalizationAllowed: Swift::Bool, gdprApplies: Foundation::NSNumber?, consent: Swift::String?, globalPrivacyControl: Swift::Bool)
   @_Concurrency::MainActor final public func updatePrivacy(_ value: MelvadAdsCore::PrivacyContext)

@@ -441,6 +441,14 @@ SWIFT_CLASS("_TtC16MelvadAdsRuntime15MelvadAdSession")
 - (void)loadIn:(UIView * _Nonnull)container inventoryID:(NSString * _Nonnull)inventoryID placementID:(NSString * _Nonnull)placementID mode:(NSString * _Nullable)mode width:(NSInteger)width height:(NSInteger)height rewardUserID:(NSString * _Nonnull)rewardUserID;
 - (void)show;
 - (void)hide;
+/// Whether the shown banner’s MRAID creative fills the window now: true from AdExpanded to AdCollapsed, and only
+/// while the banner is shown. hide() clears it at once, before the AdCollapsed of the return it starts; a show()
+/// called before that return has begun cancels it, and the banner is shown still expanded. Whatever ends the ad clears it with no AdCollapsed:
+/// a creative that unloads itself, a failure, a new load, a privacy update, destroy().
+@property (nonatomic, readonly) BOOL isExpanded;
+/// Returns an expanded banner to its slot or adhesion bar and keeps it shown, as the SDK’s close control does;
+/// AdCollapsed follows. Unlike hide(), the banner stays visible. Nothing happens when it is not expanded.
+- (void)collapse;
 - (BOOL)presentFrom:(UIViewController * _Nonnull)controller error:(NSError * _Nullable * _Nullable)error;
 - (void)updatePrivacyWithPersonalizationAllowed:(BOOL)personalizationAllowed gdprApplies:(NSNumber * _Nullable)gdprApplies consent:(NSString * _Nullable)consent globalPrivacyControl:(BOOL)globalPrivacyControl;
 - (void)destroy;
