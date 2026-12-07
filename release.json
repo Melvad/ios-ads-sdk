@@ -1,14 +1,14 @@
 {
-  "version": "1.0.8",
-  "sourceRevision": "b4c9d504ea94e5f429d12e557e0dea345440cbda",
+  "version": "1.0.9",
+  "sourceRevision": "91f79cf573ec41f7c4f154c209ab466ad46e0f05",
   "distribution": "xcframework",
   "assets": {
-    "MelvadAdsCore.xcframework.zip": "1ae24d5c203c109e51a1b9d30057db25f1766fd24d17d80c2f69f40b47dffcfd",
-    "MelvadAdsRuntime.xcframework.zip": "2ac140db4a90e2b0f6c08527f277122b77f3fa55f416d534b2db0d312d0b24e9",
-    "PrebidMobile.xcframework.zip": "3b4a57cc2f561c45de9f1119ef8f88672a5c64006323012630d7aab4cc5409dc",
-    "OMSDK_Prebidorg.xcframework.zip": "8d212836ef3764181887870f4a610711d5c2fa562bc5a782586e205a82148359",
-    "OMSDK_Melvad.xcframework.zip": "9db51ce2090d2718b2a1d7b634e7455a1f4874aa88bf7988b783cd85052fe9ca",
-    "MelvadAdsTracking.xcframework.zip": "197e3c874e7749dc35804b38cbcb6114492e539d03e3c8edfb3a729b978b76e4",
-    "MelvadAdsSDK-1.0.8.zip": "b10190a5237679535e38d3e4ca1107721958e421a341ff516a61c6788a6c2576"
+    "MelvadAdsCore.xcframework.zip": "c20a977570835ce3c2ce99ae6618016459759ca72d833443249767c176c3bf1a",
+    "MelvadAdsRuntime.xcframework.zip": "c604c4a49e12eaa9ac982d67a00b50ac30e5c67f8c7e9879ed2c81e33fc1e012",
+    "PrebidMobile.xcframework.zip": "db7bc517837bb7842de5c7af1686f7be9de073d429ffbab64ede50d6206c3bc8",
+    "OMSDK_Prebidorg.xcframework.zip": "9671910bb3b83a1ca4a4bb1048c5f54b00fb73b343f0c95c383cdf9cd5abd666",
+    "OMSDK_Melvad.xcframework.zip": "6ab7737246ee6c03d0a47233f40a731ae97591f0486a0146c8e2b298e582513b",
+    "MelvadAdsTracking.xcframework.zip": "766ebd49fc581e251b49a77b7e60e818509d46870e654afaf411810936e5cb1b",
+    "MelvadAdsSDK-1.0.9.zip": "59d394bd91ff2e06c73bcd93a03b4e0cbeac8b5c1611bff274ccdcc78f10ed81"
   }
 }

@@ -466,9 +466,11 @@ var NULL					= null,
 
 
 	/**
-	 * Handle onmessage HTML5 x-domain events. We always cancel the event
-	 * never allowing it to go to other listeners besides our own, as we don't allow HTML5 messaging
-	 * beyond us and the publisher / host.
+	 * Handle onmessage HTML5 x-domain events. The reference implementation cancelled every message event
+	 * and let nobody else listen; Melvad show.js cancels only the SafeFrame protocol messages of the host
+	 * and lets the others reach the creative: the Open Measurement verification scripts of a creative talk
+	 * to the OM SDK Service of the page through postMessage and need its answers (the TCF iframe protocol
+	 * of a CMP needs them too). The frame is cross-origin to the page anyway.
 	 *
 	 * @name $sf.ext-_handle_msg
 	 * @function
@@ -565,8 +567,8 @@ var NULL					= null,
 
 	/**
 	 * Override default event attachment, and send load, beforeunload, and unload handlers into our
-	 * own ques, so that we can enforce the proper firing order.  if message event is passed in,
-	 * we do not allow attachment, since we do not want n-party code listening to HTML5 messages
+	 * own ques, so that we can enforce the proper firing order.  Message listeners are attached as any
+	 * other (Melvad show.js: the Open Measurement verification scripts of a creative listen to the Service).
 	 *
 	 * @name $sf.ext-_attach_override
 	 * @function
@@ -598,8 +600,7 @@ var NULL					= null,
 
 	/**
 	 * Override default event detachment, and remove load, beforeunload, and unload handlers
-	 * from our own que.  if message event is passed in, we do nothing (since we don't alllow
-	 * attachment either).  If not one of those event types, then we call the default event detachment
+	 * from our own que.  Any other event type, message included, goes to the default event detachment.
 	 *
 	 * @name $sf.ext-_detach_override
 	 * @function
